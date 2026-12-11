@@ -1,0 +1,911 @@
+<?xml version="1.0" ?>
+<sdf version="1.9">
+  <world name="track_open_world">
+    <physics name="1ms" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu"/>
+
+    <scene>
+      <ambient>0.6 0.6 0.6 1</ambient>
+      <background>0.62 0.78 0.95 1</background>
+      <shadows>true</shadows>
+    </scene>
+
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.9 0.9 0.9 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.5 0.2 -1.0</direction>
+    </light>
+
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision"><geometry><plane><normal>0 0 1</normal><size>100.0 100.0</size></plane></geometry><surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+        <visual name="visual"><geometry><plane><normal>0 0 1</normal><size>100.0 100.0</size></plane></geometry><material><ambient>0.3500 0.3500 0.3800 1</ambient><diffuse>0.3500 0.3500 0.3800 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+    </model>
+    <model name="track_white_lines">
+      <static>true</static>
+      <link name="outer_seg_00">
+        <pose>-5.2500 6.1250 0.0030 0 0 -3.126209</pose>
+        <visual name="visual"><geometry><box><size>3.2504 0.0800 0.0060</size></box></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="outer_seg_01">
+        <pose>-7.4000 5.9500 0.0030 0 0 -2.863293</pose>
+        <visual name="visual"><geometry><box><size>1.0920 0.0800 0.0060</size></box></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="outer_seg_02">
+        <pose>-8.1917 5.6750 0.0030 0 0 -2.703256</pose>
+        <visual name="visual"><geometry><box><size>0.5890 0.0800 0.0060</size></box></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="outer_seg_03">
+        <pose>-8.6083 5.4417 0.0030 0 0 -2.516108</pose>
+        <visual name="visual"><geometry><box><size>0.3701 0.0800 0.0060</size></box></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="outer_seg_04">
+        <pose>-8.8583 5.2167 0.0030 0 0 -2.279423</pose>
+        <visual name="visual"><geometry><box><size>0.3073 0.0800 0.0060</size></box></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="outer_seg_05">
+        <pose>-9.0417 4.9417 0.0030 0 0 -2.055274</pose>
+        <visual name="visual"><geometry><box><size>0.3578 0.0800 0.0060</size></box></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="outer_seg_06">
+        <pose>-9.1417 4.0500 0.0030 0 0 -1.593520</pose>
+        <visual name="visual"><geometry><box><size>1.4670 0.0800 0.0060</size></box></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="outer_seg_07">
+        <pose>-9.2333 2.7083 0.0030 0 0 -1.693465</pose>
+        <visual name="visual"><geometry><box><size>1.2259 0.0800 0.0060</size></box></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="outer_seg_08">
+        <pose>-9.3000 1.9250 0.0030 0 0 -1.523213</pose>
+        <visual name="visual"><geometry><box><size>0.3504 0.0800 0.0060</size></box></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="outer_seg_09">
+        <pose>-9.2083 1.4583 0.0030 0 0 -1.292497</pose>
+        <visual name="visual"><geometry><box><size>0.6067 0.0800 0.0060</size></box></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="outer_seg_10">
+        <pose>-9.0500 1.0500 0.0030 0 0 -0.999459</pose>
+        <visual name="visual"><geometry><box><size>0.2774 0.0800 0.0060</size></box></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="outer_seg_11">
+        <pose>-8.8167 0.7750 0.0030 0 0 -0.785398</pose>
+        <visual name="visual"><geometry><box><size>0.4478 0.0800 0.0060</size></box></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="outer_seg_12">
+        <pose>-8.0750 0.2750 0.0030 0 0 -0.529849</pose>
+        <visual name="visual"><geometry><box><size>1.3521 0.0800 0.0060</size></box></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="outer_seg_13">
+        <pose>-7.0333 -0.4083 0.0030 0 0 -0.640586</pose>
+        <visual name="visual"><geometry><box><size>1.1433 0.0800 0.0060</size></box></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="outer_seg_14">
+        <pose>-3.2917 -0.7417 0.0030 0 0 0.002538</pose>
+        <visual name="visual"><geometry><box><size>6.5667 0.0800 0.0060</size></box></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="outer_seg_15">
+        <pose>4.0083 -0.7417 0.0030 0 0 -0.002075</pose>
+        <visual name="visual"><geometry><box><size>8.0334 0.0800 0.0060</size></box></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="outer_seg_16">
+        <pose>8.1750 -0.7250 0.0030 0 0 0.165149</pose>
+        <visual name="visual"><geometry><box><size>0.3041 0.0800 0.0060</size></box></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="outer_seg_17">
+        <pose>8.6750 -0.3917 0.0030 0 0 0.722191</pose>
+        <visual name="visual"><geometry><box><size>0.9329 0.0800 0.0060</size></box></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="outer_seg_18">
+        <pose>9.1083 0.0333 0.0030 0 0 0.950547</pose>
+        <visual name="visual"><geometry><box><size>0.2867 0.0800 0.0060</size></box></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="outer_seg_19">
+        <pose>9.2667 0.3417 0.0030 0 0 1.197809</pose>
+        <visual name="visual"><geometry><box><size>0.4116 0.0800 0.0060</size></box></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="outer_seg_20">
+        <pose>9.3500 0.8083 0.0030 0 0 1.540503</pose>
+        <visual name="visual"><geometry><box><size>0.5503 0.0800 0.0060</size></box></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="outer_seg_21">
+        <pose>9.2583 1.4000 0.0030 0 0 1.876675</pose>
+        <visual name="visual"><geometry><box><size>0.6642 0.0800 0.0060</size></box></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="outer_seg_22">
+        <pose>9.1500 1.8667 0.0030 0 0 1.626295</pose>
+        <visual name="visual"><geometry><box><size>0.3005 0.0800 0.0060</size></box></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="outer_seg_23">
+        <pose>9.1333 2.6000 0.0030 0 0 1.585081</pose>
+        <visual name="visual"><geometry><box><size>1.1668 0.0800 0.0060</size></box></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="outer_seg_24">
+        <pose>9.1667 3.2167 0.0030 0 0 0.674741</pose>
+        <visual name="visual"><geometry><box><size>0.1067 0.0800 0.0060</size></box></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="outer_seg_25">
+        <pose>9.3750 3.5583 0.0030 0 0 1.075245</pose>
+        <visual name="visual"><geometry><box><size>0.7010 0.0800 0.0060</size></box></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="outer_seg_26">
+        <pose>9.6000 4.0750 0.0030 0 0 1.297788</pose>
+        <visual name="visual"><geometry><box><size>0.4327 0.0800 0.0060</size></box></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="outer_seg_27">
+        <pose>9.6583 4.4333 0.0030 0 0 1.570796</pose>
+        <visual name="visual"><geometry><box><size>0.3000 0.0800 0.0060</size></box></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="outer_seg_28">
+        <pose>9.5917 4.8250 0.0030 0 0 1.839964</pose>
+        <visual name="visual"><geometry><box><size>0.5014 0.0800 0.0060</size></box></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="outer_seg_29">
+        <pose>9.2583 5.4917 0.0030 0 0 2.131156</pose>
+        <visual name="visual"><geometry><box><size>1.0035 0.0800 0.0060</size></box></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="outer_seg_30">
+        <pose>8.7083 6.1833 0.0030 0 0 2.386488</pose>
+        <visual name="visual"><geometry><box><size>0.7782 0.0800 0.0060</size></box></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="outer_seg_31">
+        <pose>8.2333 6.5083 0.0030 0 0 2.846152</pose>
+        <visual name="visual"><geometry><box><size>0.4007 0.0800 0.0060</size></box></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="outer_seg_32">
+        <pose>7.5417 6.5583 0.0030 0 0 -3.124928</pose>
+        <visual name="visual"><geometry><box><size>1.0001 0.0800 0.0060</size></box></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="outer_seg_33">
+        <pose>6.7833 6.5833 0.0030 0 0 3.013269</pose>
+        <visual name="visual"><geometry><box><size>0.5209 0.0800 0.0060</size></box></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="outer_seg_34">
+        <pose>5.9167 6.4917 0.0030 0 0 -2.938934</pose>
+        <visual name="visual"><geometry><box><size>1.2421 0.0800 0.0060</size></box></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="outer_pt_00">
+        <pose>-3.6250 6.1500 0.0030 0 0 0</pose>
+        <visual name="visual"><geometry><cylinder><radius>0.0400</radius><length>0.0060</length></cylinder></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="outer_pt_01">
+        <pose>-6.8750 6.1000 0.0030 0 0 0</pose>
+        <visual name="visual"><geometry><cylinder><radius>0.0400</radius><length>0.0060</length></cylinder></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="outer_pt_02">
+        <pose>-7.9250 5.8000 0.0030 0 0 0</pose>
+        <visual name="visual"><geometry><cylinder><radius>0.0400</radius><length>0.0060</length></cylinder></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="outer_pt_03">
+        <pose>-8.4583 5.5500 0.0030 0 0 0</pose>
+        <visual name="visual"><geometry><cylinder><radius>0.0400</radius><length>0.0060</length></cylinder></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="outer_pt_04">
+        <pose>-8.7583 5.3333 0.0030 0 0 0</pose>
+        <visual name="visual"><geometry><cylinder><radius>0.0400</radius><length>0.0060</length></cylinder></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="outer_pt_05">
+        <pose>-8.9583 5.1000 0.0030 0 0 0</pose>
+        <visual name="visual"><geometry><cylinder><radius>0.0400</radius><length>0.0060</length></cylinder></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="outer_pt_06">
+        <pose>-9.1250 4.7833 0.0030 0 0 0</pose>
+        <visual name="visual"><geometry><cylinder><radius>0.0400</radius><length>0.0060</length></cylinder></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="outer_pt_07">
+        <pose>-9.1583 3.3167 0.0030 0 0 0</pose>
+        <visual name="visual"><geometry><cylinder><radius>0.0400</radius><length>0.0060</length></cylinder></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="outer_pt_08">
+        <pose>-9.3083 2.1000 0.0030 0 0 0</pose>
+        <visual name="visual"><geometry><cylinder><radius>0.0400</radius><length>0.0060</length></cylinder></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="outer_pt_09">
+        <pose>-9.2917 1.7500 0.0030 0 0 0</pose>
+        <visual name="visual"><geometry><cylinder><radius>0.0400</radius><length>0.0060</length></cylinder></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="outer_pt_10">
+        <pose>-9.1250 1.1667 0.0030 0 0 0</pose>
+        <visual name="visual"><geometry><cylinder><radius>0.0400</radius><length>0.0060</length></cylinder></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="outer_pt_11">
+        <pose>-8.9750 0.9333 0.0030 0 0 0</pose>
+        <visual name="visual"><geometry><cylinder><radius>0.0400</radius><length>0.0060</length></cylinder></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="outer_pt_12">
+        <pose>-8.6583 0.6167 0.0030 0 0 0</pose>
+        <visual name="visual"><geometry><cylinder><radius>0.0400</radius><length>0.0060</length></cylinder></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="outer_pt_13">
+        <pose>-7.4917 -0.0667 0.0030 0 0 0</pose>
+        <visual name="visual"><geometry><cylinder><radius>0.0400</radius><length>0.0060</length></cylinder></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="outer_pt_14">
+        <pose>-6.5750 -0.7500 0.0030 0 0 0</pose>
+        <visual name="visual"><geometry><cylinder><radius>0.0400</radius><length>0.0060</length></cylinder></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="outer_pt_15">
+        <pose>-0.0083 -0.7333 0.0030 0 0 0</pose>
+        <visual name="visual"><geometry><cylinder><radius>0.0400</radius><length>0.0060</length></cylinder></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="outer_pt_16">
+        <pose>8.0250 -0.7500 0.0030 0 0 0</pose>
+        <visual name="visual"><geometry><cylinder><radius>0.0400</radius><length>0.0060</length></cylinder></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="outer_pt_17">
+        <pose>8.3250 -0.7000 0.0030 0 0 0</pose>
+        <visual name="visual"><geometry><cylinder><radius>0.0400</radius><length>0.0060</length></cylinder></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="outer_pt_18">
+        <pose>9.0250 -0.0833 0.0030 0 0 0</pose>
+        <visual name="visual"><geometry><cylinder><radius>0.0400</radius><length>0.0060</length></cylinder></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="outer_pt_19">
+        <pose>9.1917 0.1500 0.0030 0 0 0</pose>
+        <visual name="visual"><geometry><cylinder><radius>0.0400</radius><length>0.0060</length></cylinder></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="outer_pt_20">
+        <pose>9.3417 0.5333 0.0030 0 0 0</pose>
+        <visual name="visual"><geometry><cylinder><radius>0.0400</radius><length>0.0060</length></cylinder></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="outer_pt_21">
+        <pose>9.3583 1.0833 0.0030 0 0 0</pose>
+        <visual name="visual"><geometry><cylinder><radius>0.0400</radius><length>0.0060</length></cylinder></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="outer_pt_22">
+        <pose>9.1583 1.7167 0.0030 0 0 0</pose>
+        <visual name="visual"><geometry><cylinder><radius>0.0400</radius><length>0.0060</length></cylinder></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="outer_pt_23">
+        <pose>9.1417 2.0167 0.0030 0 0 0</pose>
+        <visual name="visual"><geometry><cylinder><radius>0.0400</radius><length>0.0060</length></cylinder></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="outer_pt_24">
+        <pose>9.1250 3.1833 0.0030 0 0 0</pose>
+        <visual name="visual"><geometry><cylinder><radius>0.0400</radius><length>0.0060</length></cylinder></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="outer_pt_25">
+        <pose>9.2083 3.2500 0.0030 0 0 0</pose>
+        <visual name="visual"><geometry><cylinder><radius>0.0400</radius><length>0.0060</length></cylinder></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="outer_pt_26">
+        <pose>9.5417 3.8667 0.0030 0 0 0</pose>
+        <visual name="visual"><geometry><cylinder><radius>0.0400</radius><length>0.0060</length></cylinder></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="outer_pt_27">
+        <pose>9.6583 4.2833 0.0030 0 0 0</pose>
+        <visual name="visual"><geometry><cylinder><radius>0.0400</radius><length>0.0060</length></cylinder></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="outer_pt_28">
+        <pose>9.6583 4.5833 0.0030 0 0 0</pose>
+        <visual name="visual"><geometry><cylinder><radius>0.0400</radius><length>0.0060</length></cylinder></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="outer_pt_29">
+        <pose>9.5250 5.0667 0.0030 0 0 0</pose>
+        <visual name="visual"><geometry><cylinder><radius>0.0400</radius><length>0.0060</length></cylinder></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="outer_pt_30">
+        <pose>8.9917 5.9167 0.0030 0 0 0</pose>
+        <visual name="visual"><geometry><cylinder><radius>0.0400</radius><length>0.0060</length></cylinder></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="outer_pt_31">
+        <pose>8.4250 6.4500 0.0030 0 0 0</pose>
+        <visual name="visual"><geometry><cylinder><radius>0.0400</radius><length>0.0060</length></cylinder></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="outer_pt_32">
+        <pose>8.0417 6.5667 0.0030 0 0 0</pose>
+        <visual name="visual"><geometry><cylinder><radius>0.0400</radius><length>0.0060</length></cylinder></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="outer_pt_33">
+        <pose>7.0417 6.5500 0.0030 0 0 0</pose>
+        <visual name="visual"><geometry><cylinder><radius>0.0400</radius><length>0.0060</length></cylinder></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="outer_pt_34">
+        <pose>6.5250 6.6167 0.0030 0 0 0</pose>
+        <visual name="visual"><geometry><cylinder><radius>0.0400</radius><length>0.0060</length></cylinder></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="outer_pt_35">
+        <pose>5.3083 6.3667 0.0030 0 0 0</pose>
+        <visual name="visual"><geometry><cylinder><radius>0.0400</radius><length>0.0060</length></cylinder></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="inner_seg_00">
+        <pose>-4.5000 5.3083 0.0030 0 0 3.113029</pose>
+        <visual name="visual"><geometry><box><size>1.7507 0.0800 0.0060</size></box></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="inner_seg_01">
+        <pose>-5.5167 5.3000 0.0030 0 0 -2.910502</pose>
+        <visual name="visual"><geometry><box><size>0.2911 0.0800 0.0060</size></box></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="inner_seg_02">
+        <pose>-5.9583 5.2833 0.0030 0 0 3.086094</pose>
+        <visual name="visual"><geometry><box><size>0.6009 0.0800 0.0060</size></box></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="inner_seg_03">
+        <pose>-6.5583 5.2500 0.0030 0 0 -2.976444</pose>
+        <visual name="visual"><geometry><box><size>0.6083 0.0800 0.0060</size></box></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="inner_seg_04">
+        <pose>-7.1083 5.1250 0.0030 0 0 -2.850136</pose>
+        <visual name="visual"><geometry><box><size>0.5220 0.0800 0.0060</size></box></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="inner_seg_05">
+        <pose>-7.5750 4.9417 0.0030 0 0 -2.677945</pose>
+        <visual name="visual"><geometry><box><size>0.4845 0.0800 0.0060</size></box></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="inner_seg_06">
+        <pose>-7.9333 4.7000 0.0030 0 0 -2.386488</pose>
+        <visual name="visual"><geometry><box><size>0.3891 0.0800 0.0060</size></box></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="inner_seg_07">
+        <pose>-8.1417 4.3917 0.0030 0 0 -1.934775</pose>
+        <visual name="visual"><geometry><box><size>0.3745 0.0800 0.0060</size></box></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="inner_seg_08">
+        <pose>-8.1583 3.7417 0.0030 0 0 -1.465919</pose>
+        <visual name="visual"><geometry><box><size>0.9552 0.0800 0.0060</size></box></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="inner_seg_09">
+        <pose>-8.0750 3.0083 0.0030 0 0 -1.442473</pose>
+        <visual name="visual"><geometry><box><size>0.5209 0.0800 0.0060</size></box></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="inner_seg_10">
+        <pose>-8.0417 2.4167 0.0030 0 0 -1.570796</pose>
+        <visual name="visual"><geometry><box><size>0.6667 0.0800 0.0060</size></box></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="inner_seg_11">
+        <pose>-7.9750 1.8417 0.0030 0 0 -1.301629</pose>
+        <visual name="visual"><geometry><box><size>0.5014 0.0800 0.0060</size></box></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="inner_seg_12">
+        <pose>-7.8167 1.4500 0.0030 0 0 -1.022247</pose>
+        <visual name="visual"><geometry><box><size>0.3516 0.0800 0.0060</size></box></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="inner_seg_13">
+        <pose>-7.6083 1.1833 0.0030 0 0 -0.785398</pose>
+        <visual name="visual"><geometry><box><size>0.3300 0.0800 0.0060</size></box></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="inner_seg_14">
+        <pose>-7.2000 0.9083 0.0030 0 0 -0.497343</pose>
+        <visual name="visual"><geometry><box><size>0.6637 0.0800 0.0060</size></box></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="inner_seg_15">
+        <pose>-4.2250 0.7333 0.0030 0 0 -0.006211</pose>
+        <visual name="visual"><geometry><box><size>5.3668 0.0800 0.0060</size></box></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="inner_seg_16">
+        <pose>3.0750 0.7167 0.0030 0 0 0.000000</pose>
+        <visual name="visual"><geometry><box><size>9.2333 0.0800 0.0060</size></box></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="inner_seg_17">
+        <pose>7.8167 0.7750 0.0030 0 0 0.436627</pose>
+        <visual name="visual"><geometry><box><size>0.2759 0.0800 0.0060</size></box></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="inner_seg_18">
+        <pose>8.0500 0.9333 0.0030 0 0 0.745419</pose>
+        <visual name="visual"><geometry><box><size>0.2949 0.0800 0.0060</size></box></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="inner_seg_19">
+        <pose>8.2000 1.1500 0.0030 0 0 1.227772</pose>
+        <visual name="visual"><geometry><box><size>0.2478 0.0800 0.0060</size></box></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="inner_seg_20">
+        <pose>8.2333 1.3833 0.0030 0 0 1.642104</pose>
+        <visual name="visual"><geometry><box><size>0.2339 0.0800 0.0060</size></box></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="inner_seg_21">
+        <pose>8.1750 1.6000 0.0030 0 0 2.034444</pose>
+        <visual name="visual"><geometry><box><size>0.2236 0.0800 0.0060</size></box></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="inner_seg_22">
+        <pose>8.1250 2.4250 0.0030 0 0 1.570796</pose>
+        <visual name="visual"><geometry><box><size>1.4500 0.0800 0.0060</size></box></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="inner_seg_23">
+        <pose>8.2667 3.4750 0.0030 0 0 1.159732</pose>
+        <visual name="visual"><geometry><box><size>0.7091 0.0800 0.0060</size></box></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="inner_seg_24">
+        <pose>8.4083 3.9750 0.0030 0 0 1.570796</pose>
+        <visual name="visual"><geometry><box><size>0.3500 0.0800 0.0060</size></box></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="inner_seg_25">
+        <pose>8.3083 4.4250 0.0030 0 0 1.919567</pose>
+        <visual name="visual"><geometry><box><size>0.5852 0.0800 0.0060</size></box></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="inner_seg_26">
+        <pose>8.1000 4.8583 0.0030 0 0 2.170847</pose>
+        <visual name="visual"><geometry><box><size>0.3837 0.0800 0.0060</size></box></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="inner_seg_27">
+        <pose>7.8583 5.1500 0.0030 0 0 2.356194</pose>
+        <visual name="visual"><geometry><box><size>0.3771 0.0800 0.0060</size></box></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="inner_seg_28">
+        <pose>7.4833 5.4083 0.0030 0 0 2.664247</pose>
+        <visual name="visual"><geometry><box><size>0.5442 0.0800 0.0060</size></box></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="inner_seg_29">
+        <pose>7.0500 5.5500 0.0030 0 0 3.054854</pose>
+        <visual name="visual"><geometry><box><size>0.3848 0.0800 0.0060</size></box></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="inner_seg_30">
+        <pose>6.4333 5.4917 0.0030 0 0 -2.966920</pose>
+        <visual name="visual"><geometry><box><size>0.8631 0.0800 0.0060</size></box></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="inner_seg_31">
+        <pose>5.8000 5.4167 0.0030 0 0 3.141593</pose>
+        <visual name="visual"><geometry><box><size>0.4167 0.0800 0.0060</size></box></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="inner_seg_32">
+        <pose>5.4833 5.4500 0.0030 0 0 2.843094</pose>
+        <visual name="visual"><geometry><box><size>0.2267 0.0800 0.0060</size></box></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="inner_pt_00">
+        <pose>-3.6250 5.2833 0.0030 0 0 0</pose>
+        <visual name="visual"><geometry><cylinder><radius>0.0400</radius><length>0.0060</length></cylinder></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="inner_pt_01">
+        <pose>-5.3750 5.3333 0.0030 0 0 0</pose>
+        <visual name="visual"><geometry><cylinder><radius>0.0400</radius><length>0.0060</length></cylinder></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="inner_pt_02">
+        <pose>-5.6583 5.2667 0.0030 0 0 0</pose>
+        <visual name="visual"><geometry><cylinder><radius>0.0400</radius><length>0.0060</length></cylinder></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="inner_pt_03">
+        <pose>-6.2583 5.3000 0.0030 0 0 0</pose>
+        <visual name="visual"><geometry><cylinder><radius>0.0400</radius><length>0.0060</length></cylinder></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="inner_pt_04">
+        <pose>-6.8583 5.2000 0.0030 0 0 0</pose>
+        <visual name="visual"><geometry><cylinder><radius>0.0400</radius><length>0.0060</length></cylinder></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="inner_pt_05">
+        <pose>-7.3583 5.0500 0.0030 0 0 0</pose>
+        <visual name="visual"><geometry><cylinder><radius>0.0400</radius><length>0.0060</length></cylinder></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="inner_pt_06">
+        <pose>-7.7917 4.8333 0.0030 0 0 0</pose>
+        <visual name="visual"><geometry><cylinder><radius>0.0400</radius><length>0.0060</length></cylinder></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="inner_pt_07">
+        <pose>-8.0750 4.5667 0.0030 0 0 0</pose>
+        <visual name="visual"><geometry><cylinder><radius>0.0400</radius><length>0.0060</length></cylinder></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="inner_pt_08">
+        <pose>-8.2083 4.2167 0.0030 0 0 0</pose>
+        <visual name="visual"><geometry><cylinder><radius>0.0400</radius><length>0.0060</length></cylinder></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="inner_pt_09">
+        <pose>-8.1083 3.2667 0.0030 0 0 0</pose>
+        <visual name="visual"><geometry><cylinder><radius>0.0400</radius><length>0.0060</length></cylinder></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="inner_pt_10">
+        <pose>-8.0417 2.7500 0.0030 0 0 0</pose>
+        <visual name="visual"><geometry><cylinder><radius>0.0400</radius><length>0.0060</length></cylinder></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="inner_pt_11">
+        <pose>-8.0417 2.0833 0.0030 0 0 0</pose>
+        <visual name="visual"><geometry><cylinder><radius>0.0400</radius><length>0.0060</length></cylinder></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="inner_pt_12">
+        <pose>-7.9083 1.6000 0.0030 0 0 0</pose>
+        <visual name="visual"><geometry><cylinder><radius>0.0400</radius><length>0.0060</length></cylinder></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="inner_pt_13">
+        <pose>-7.7250 1.3000 0.0030 0 0 0</pose>
+        <visual name="visual"><geometry><cylinder><radius>0.0400</radius><length>0.0060</length></cylinder></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="inner_pt_14">
+        <pose>-7.4917 1.0667 0.0030 0 0 0</pose>
+        <visual name="visual"><geometry><cylinder><radius>0.0400</radius><length>0.0060</length></cylinder></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="inner_pt_15">
+        <pose>-6.9083 0.7500 0.0030 0 0 0</pose>
+        <visual name="visual"><geometry><cylinder><radius>0.0400</radius><length>0.0060</length></cylinder></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="inner_pt_16">
+        <pose>-1.5417 0.7167 0.0030 0 0 0</pose>
+        <visual name="visual"><geometry><cylinder><radius>0.0400</radius><length>0.0060</length></cylinder></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="inner_pt_17">
+        <pose>7.6917 0.7167 0.0030 0 0 0</pose>
+        <visual name="visual"><geometry><cylinder><radius>0.0400</radius><length>0.0060</length></cylinder></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="inner_pt_18">
+        <pose>7.9417 0.8333 0.0030 0 0 0</pose>
+        <visual name="visual"><geometry><cylinder><radius>0.0400</radius><length>0.0060</length></cylinder></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="inner_pt_19">
+        <pose>8.1583 1.0333 0.0030 0 0 0</pose>
+        <visual name="visual"><geometry><cylinder><radius>0.0400</radius><length>0.0060</length></cylinder></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="inner_pt_20">
+        <pose>8.2417 1.2667 0.0030 0 0 0</pose>
+        <visual name="visual"><geometry><cylinder><radius>0.0400</radius><length>0.0060</length></cylinder></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="inner_pt_21">
+        <pose>8.2250 1.5000 0.0030 0 0 0</pose>
+        <visual name="visual"><geometry><cylinder><radius>0.0400</radius><length>0.0060</length></cylinder></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="inner_pt_22">
+        <pose>8.1250 1.7000 0.0030 0 0 0</pose>
+        <visual name="visual"><geometry><cylinder><radius>0.0400</radius><length>0.0060</length></cylinder></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="inner_pt_23">
+        <pose>8.1250 3.1500 0.0030 0 0 0</pose>
+        <visual name="visual"><geometry><cylinder><radius>0.0400</radius><length>0.0060</length></cylinder></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="inner_pt_24">
+        <pose>8.4083 3.8000 0.0030 0 0 0</pose>
+        <visual name="visual"><geometry><cylinder><radius>0.0400</radius><length>0.0060</length></cylinder></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="inner_pt_25">
+        <pose>8.4083 4.1500 0.0030 0 0 0</pose>
+        <visual name="visual"><geometry><cylinder><radius>0.0400</radius><length>0.0060</length></cylinder></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="inner_pt_26">
+        <pose>8.2083 4.7000 0.0030 0 0 0</pose>
+        <visual name="visual"><geometry><cylinder><radius>0.0400</radius><length>0.0060</length></cylinder></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="inner_pt_27">
+        <pose>7.9917 5.0167 0.0030 0 0 0</pose>
+        <visual name="visual"><geometry><cylinder><radius>0.0400</radius><length>0.0060</length></cylinder></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="inner_pt_28">
+        <pose>7.7250 5.2833 0.0030 0 0 0</pose>
+        <visual name="visual"><geometry><cylinder><radius>0.0400</radius><length>0.0060</length></cylinder></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="inner_pt_29">
+        <pose>7.2417 5.5333 0.0030 0 0 0</pose>
+        <visual name="visual"><geometry><cylinder><radius>0.0400</radius><length>0.0060</length></cylinder></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="inner_pt_30">
+        <pose>6.8583 5.5667 0.0030 0 0 0</pose>
+        <visual name="visual"><geometry><cylinder><radius>0.0400</radius><length>0.0060</length></cylinder></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="inner_pt_31">
+        <pose>6.0083 5.4167 0.0030 0 0 0</pose>
+        <visual name="visual"><geometry><cylinder><radius>0.0400</radius><length>0.0060</length></cylinder></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="inner_pt_32">
+        <pose>5.5917 5.4167 0.0030 0 0 0</pose>
+        <visual name="visual"><geometry><cylinder><radius>0.0400</radius><length>0.0060</length></cylinder></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="inner_pt_33">
+        <pose>5.3750 5.4833 0.0030 0 0 0</pose>
+        <visual name="visual"><geometry><cylinder><radius>0.0400</radius><length>0.0060</length></cylinder></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+    </model>
+    <model name="start_line">
+      <static>true</static>
+      <link name="dash_1">
+        <pose>0.0000 0.9667 0.0040 0 0 0.000000</pose>
+        <visual name="visual"><geometry><box><size>0.0600 0.3000 0.0080</size></box></geometry><material><ambient>1.0000 0.8500 0.0000 1</ambient><diffuse>1.0000 0.8500 0.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="dash_2">
+        <pose>0.0000 0.4917 0.0040 0 0 0.000000</pose>
+        <visual name="visual"><geometry><box><size>0.0600 0.3000 0.0080</size></box></geometry><material><ambient>1.0000 0.8500 0.0000 1</ambient><diffuse>1.0000 0.8500 0.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="dash_3">
+        <pose>0.0000 0.0083 0.0040 0 0 0.000000</pose>
+        <visual name="visual"><geometry><box><size>0.0600 0.3000 0.0080</size></box></geometry><material><ambient>1.0000 0.8500 0.0000 1</ambient><diffuse>1.0000 0.8500 0.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="dash_4">
+        <pose>0.0000 -0.4750 0.0040 0 0 0.000000</pose>
+        <visual name="visual"><geometry><box><size>0.0600 0.3000 0.0080</size></box></geometry><material><ambient>1.0000 0.8500 0.0000 1</ambient><diffuse>1.0000 0.8500 0.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+      <link name="dash_5">
+        <pose>0.0000 -0.9417 0.0040 0 0 0.000000</pose>
+        <visual name="visual"><geometry><box><size>0.0600 0.3000 0.0080</size></box></geometry><material><ambient>1.0000 0.8500 0.0000 1</ambient><diffuse>1.0000 0.8500 0.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+    </model>
+    <model name="start_line_buoy_top">
+      <static>true</static>
+      <pose>0.0000 1.1000 0.2000 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><cone><radius>0.120</radius><length>0.400</length></cone></geometry></collision>
+        <visual name="visual"><geometry><cone><radius>0.120</radius><length>0.400</length></cone></geometry><material><ambient>0.1500 0.4000 1.0000 1</ambient><diffuse>0.1500 0.4000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+    </model>
+    <model name="start_line_buoy_bottom">
+      <static>true</static>
+      <pose>0.0000 -1.1000 0.2000 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><cone><radius>0.120</radius><length>0.400</length></cone></geometry></collision>
+        <visual name="visual"><geometry><cone><radius>0.120</radius><length>0.400</length></cone></geometry><material><ambient>0.1500 0.4000 1.0000 1</ambient><diffuse>0.1500 0.4000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+    </model>
+    <model name="waypoint_no_1">
+      <static>true</static>
+      <pose>5.2417 5.9167 0.0100 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><cylinder><radius>0.150</radius><length>0.020</length></cylinder></geometry><material><ambient>0.0500 0.0500 0.0500 1</ambient><diffuse>0.0500 0.0500 0.0500 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+    </model>
+    <model name="waypoint_no_2">
+      <static>true</static>
+      <pose>0.9917 4.2333 0.0100 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><cylinder><radius>0.150</radius><length>0.020</length></cylinder></geometry><material><ambient>0.0500 0.0500 0.0500 1</ambient><diffuse>0.0500 0.0500 0.0500 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+    </model>
+    <model name="waypoint_no_3">
+      <static>true</static>
+      <pose>-3.6083 5.7000 0.0100 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><cylinder><radius>0.150</radius><length>0.020</length></cylinder></geometry><material><ambient>0.0500 0.0500 0.0500 1</ambient><diffuse>0.0500 0.0500 0.0500 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+    </model>
+    <model name="waypoint_no_1_marker_blue">
+      <static>true</static>
+      <pose>5.8583 6.1667 0.2000 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><cone><radius>0.120</radius><length>0.400</length></cone></geometry></collision>
+        <visual name="visual"><geometry><cone><radius>0.120</radius><length>0.400</length></cone></geometry><material><ambient>0.1500 0.4000 1.0000 1</ambient><diffuse>0.1500 0.4000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+    </model>
+    <model name="red_buoy_01">
+      <static>true</static>
+      <pose>-9.1250 2.2500 0.1500 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><cone><radius>0.100</radius><length>0.300</length></cone></geometry></collision>
+        <visual name="visual"><geometry><cone><radius>0.100</radius><length>0.300</length></cone></geometry><material><ambient>0.9000 0.0500 0.0500 1</ambient><diffuse>0.9000 0.0500 0.0500 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+    </model>
+    <model name="red_buoy_02">
+      <static>true</static>
+      <pose>-8.9083 2.4333 0.1500 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><cone><radius>0.100</radius><length>0.300</length></cone></geometry></collision>
+        <visual name="visual"><geometry><cone><radius>0.100</radius><length>0.300</length></cone></geometry><material><ambient>0.9000 0.0500 0.0500 1</ambient><diffuse>0.9000 0.0500 0.0500 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+    </model>
+    <model name="red_buoy_03">
+      <static>true</static>
+      <pose>-8.9083 4.2500 0.1500 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><cone><radius>0.100</radius><length>0.300</length></cone></geometry></collision>
+        <visual name="visual"><geometry><cone><radius>0.100</radius><length>0.300</length></cone></geometry><material><ambient>0.9000 0.0500 0.0500 1</ambient><diffuse>0.9000 0.0500 0.0500 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+    </model>
+    <model name="red_buoy_04">
+      <static>true</static>
+      <pose>-8.8417 1.1000 0.1500 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><cone><radius>0.100</radius><length>0.300</length></cone></geometry></collision>
+        <visual name="visual"><geometry><cone><radius>0.100</radius><length>0.300</length></cone></geometry><material><ambient>0.9000 0.0500 0.0500 1</ambient><diffuse>0.9000 0.0500 0.0500 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+    </model>
+    <model name="red_buoy_05">
+      <static>true</static>
+      <pose>-8.7250 5.1167 0.1500 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><cone><radius>0.100</radius><length>0.300</length></cone></geometry></collision>
+        <visual name="visual"><geometry><cone><radius>0.100</radius><length>0.300</length></cone></geometry><material><ambient>0.9000 0.0500 0.0500 1</ambient><diffuse>0.9000 0.0500 0.0500 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+    </model>
+    <model name="red_buoy_06">
+      <static>true</static>
+      <pose>-8.7083 2.2500 0.1500 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><cone><radius>0.100</radius><length>0.300</length></cone></geometry></collision>
+        <visual name="visual"><geometry><cone><radius>0.100</radius><length>0.300</length></cone></geometry><material><ambient>0.9000 0.0500 0.0500 1</ambient><diffuse>0.9000 0.0500 0.0500 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+    </model>
+    <model name="red_buoy_07">
+      <static>true</static>
+      <pose>-8.6083 1.2167 0.1500 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><cone><radius>0.100</radius><length>0.300</length></cone></geometry></collision>
+        <visual name="visual"><geometry><cone><radius>0.100</radius><length>0.300</length></cone></geometry><material><ambient>0.9000 0.0500 0.0500 1</ambient><diffuse>0.9000 0.0500 0.0500 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+    </model>
+    <model name="red_buoy_08">
+      <static>true</static>
+      <pose>-8.5917 3.3167 0.1500 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><cone><radius>0.100</radius><length>0.300</length></cone></geometry></collision>
+        <visual name="visual"><geometry><cone><radius>0.100</radius><length>0.300</length></cone></geometry><material><ambient>0.9000 0.0500 0.0500 1</ambient><diffuse>0.9000 0.0500 0.0500 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+    </model>
+    <model name="red_buoy_09">
+      <static>true</static>
+      <pose>-8.3917 1.3167 0.1500 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><cone><radius>0.100</radius><length>0.300</length></cone></geometry></collision>
+        <visual name="visual"><geometry><cone><radius>0.100</radius><length>0.300</length></cone></geometry><material><ambient>0.9000 0.0500 0.0500 1</ambient><diffuse>0.9000 0.0500 0.0500 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+    </model>
+    <model name="red_buoy_10">
+      <static>true</static>
+      <pose>-8.3250 3.3000 0.1500 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><cone><radius>0.100</radius><length>0.300</length></cone></geometry></collision>
+        <visual name="visual"><geometry><cone><radius>0.100</radius><length>0.300</length></cone></geometry><material><ambient>0.9000 0.0500 0.0500 1</ambient><diffuse>0.9000 0.0500 0.0500 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+    </model>
+    <model name="red_buoy_11">
+      <static>true</static>
+      <pose>-7.5917 0.7833 0.1500 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><cone><radius>0.100</radius><length>0.300</length></cone></geometry></collision>
+        <visual name="visual"><geometry><cone><radius>0.100</radius><length>0.300</length></cone></geometry><material><ambient>0.9000 0.0500 0.0500 1</ambient><diffuse>0.9000 0.0500 0.0500 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+    </model>
+    <model name="red_buoy_12">
+      <static>true</static>
+      <pose>-7.3750 0.6000 0.1500 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><cone><radius>0.100</radius><length>0.300</length></cone></geometry></collision>
+        <visual name="visual"><geometry><cone><radius>0.100</radius><length>0.300</length></cone></geometry><material><ambient>0.9000 0.0500 0.0500 1</ambient><diffuse>0.9000 0.0500 0.0500 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+    </model>
+    <model name="red_buoy_13">
+      <static>true</static>
+      <pose>-7.0250 5.2833 0.1500 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><cone><radius>0.100</radius><length>0.300</length></cone></geometry></collision>
+        <visual name="visual"><geometry><cone><radius>0.100</radius><length>0.300</length></cone></geometry><material><ambient>0.9000 0.0500 0.0500 1</ambient><diffuse>0.9000 0.0500 0.0500 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+    </model>
+    <model name="red_buoy_14">
+      <static>true</static>
+      <pose>-7.0250 0.6000 0.1500 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><cone><radius>0.100</radius><length>0.300</length></cone></geometry></collision>
+        <visual name="visual"><geometry><cone><radius>0.100</radius><length>0.300</length></cone></geometry><material><ambient>0.9000 0.0500 0.0500 1</ambient><diffuse>0.9000 0.0500 0.0500 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+    </model>
+    <model name="red_buoy_15">
+      <static>true</static>
+      <pose>-7.0250 5.5500 0.1500 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><cone><radius>0.100</radius><length>0.300</length></cone></geometry></collision>
+        <visual name="visual"><geometry><cone><radius>0.100</radius><length>0.300</length></cone></geometry><material><ambient>0.9000 0.0500 0.0500 1</ambient><diffuse>0.9000 0.0500 0.0500 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+    </model>
+    <model name="red_buoy_16">
+      <static>true</static>
+      <pose>-6.4583 -0.2833 0.1500 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><cone><radius>0.100</radius><length>0.300</length></cone></geometry></collision>
+        <visual name="visual"><geometry><cone><radius>0.100</radius><length>0.300</length></cone></geometry><material><ambient>0.9000 0.0500 0.0500 1</ambient><diffuse>0.9000 0.0500 0.0500 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+    </model>
+    <model name="red_buoy_17">
+      <static>true</static>
+      <pose>-6.4583 -0.5333 0.1500 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><cone><radius>0.100</radius><length>0.300</length></cone></geometry></collision>
+        <visual name="visual"><geometry><cone><radius>0.100</radius><length>0.300</length></cone></geometry><material><ambient>0.9000 0.0500 0.0500 1</ambient><diffuse>0.9000 0.0500 0.0500 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+    </model>
+    <model name="red_buoy_18">
+      <static>true</static>
+      <pose>-6.4583 -0.0167 0.1500 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><cone><radius>0.100</radius><length>0.300</length></cone></geometry></collision>
+        <visual name="visual"><geometry><cone><radius>0.100</radius><length>0.300</length></cone></geometry><material><ambient>0.9000 0.0500 0.0500 1</ambient><diffuse>0.9000 0.0500 0.0500 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+    </model>
+    <model name="red_buoy_19">
+      <static>true</static>
+      <pose>-6.0083 5.9167 0.1500 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><cone><radius>0.100</radius><length>0.300</length></cone></geometry></collision>
+        <visual name="visual"><geometry><cone><radius>0.100</radius><length>0.300</length></cone></geometry><material><ambient>0.9000 0.0500 0.0500 1</ambient><diffuse>0.9000 0.0500 0.0500 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+    </model>
+    <model name="red_buoy_20">
+      <static>true</static>
+      <pose>7.2917 5.7500 0.1500 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><cone><radius>0.100</radius><length>0.300</length></cone></geometry></collision>
+        <visual name="visual"><geometry><cone><radius>0.100</radius><length>0.300</length></cone></geometry><material><ambient>0.9000 0.0500 0.0500 1</ambient><diffuse>0.9000 0.0500 0.0500 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+    </model>
+    <model name="red_buoy_21">
+      <static>true</static>
+      <pose>7.4583 5.9667 0.1500 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><cone><radius>0.100</radius><length>0.300</length></cone></geometry></collision>
+        <visual name="visual"><geometry><cone><radius>0.100</radius><length>0.300</length></cone></geometry><material><ambient>0.9000 0.0500 0.0500 1</ambient><diffuse>0.9000 0.0500 0.0500 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+    </model>
+    <model name="red_buoy_22">
+      <static>true</static>
+      <pose>7.6917 0.0333 0.1500 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><cone><radius>0.100</radius><length>0.300</length></cone></geometry></collision>
+        <visual name="visual"><geometry><cone><radius>0.100</radius><length>0.300</length></cone></geometry><material><ambient>0.9000 0.0500 0.0500 1</ambient><diffuse>0.9000 0.0500 0.0500 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+    </model>
+    <model name="red_buoy_23">
+      <static>true</static>
+      <pose>8.3583 2.0167 0.1500 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><cone><radius>0.100</radius><length>0.300</length></cone></geometry></collision>
+        <visual name="visual"><geometry><cone><radius>0.100</radius><length>0.300</length></cone></geometry><material><ambient>0.9000 0.0500 0.0500 1</ambient><diffuse>0.9000 0.0500 0.0500 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+    </model>
+    <model name="red_buoy_24">
+      <static>true</static>
+      <pose>8.5083 3.5833 0.1500 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><cone><radius>0.100</radius><length>0.300</length></cone></geometry></collision>
+        <visual name="visual"><geometry><cone><radius>0.100</radius><length>0.300</length></cone></geometry><material><ambient>0.9000 0.0500 0.0500 1</ambient><diffuse>0.9000 0.0500 0.0500 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+    </model>
+    <model name="red_buoy_25">
+      <static>true</static>
+      <pose>8.7583 5.4000 0.1500 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><cone><radius>0.100</radius><length>0.300</length></cone></geometry></collision>
+        <visual name="visual"><geometry><cone><radius>0.100</radius><length>0.300</length></cone></geometry><material><ambient>0.9000 0.0500 0.0500 1</ambient><diffuse>0.9000 0.0500 0.0500 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+    </model>
+    <model name="red_buoy_26">
+      <static>true</static>
+      <pose>8.8083 0.6500 0.1500 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><cone><radius>0.100</radius><length>0.300</length></cone></geometry></collision>
+        <visual name="visual"><geometry><cone><radius>0.100</radius><length>0.300</length></cone></geometry><material><ambient>0.9000 0.0500 0.0500 1</ambient><diffuse>0.9000 0.0500 0.0500 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+    </model>
+    <model name="red_buoy_27">
+      <static>true</static>
+      <pose>8.9750 5.5167 0.1500 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><cone><radius>0.100</radius><length>0.300</length></cone></geometry></collision>
+        <visual name="visual"><geometry><cone><radius>0.100</radius><length>0.300</length></cone></geometry><material><ambient>0.9000 0.0500 0.0500 1</ambient><diffuse>0.9000 0.0500 0.0500 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+    </model>
+    <model name="red_buoy_28">
+      <static>true</static>
+      <pose>8.9750 2.8667 0.1500 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><cone><radius>0.100</radius><length>0.300</length></cone></geometry></collision>
+        <visual name="visual"><geometry><cone><radius>0.100</radius><length>0.300</length></cone></geometry><material><ambient>0.9000 0.0500 0.0500 1</ambient><diffuse>0.9000 0.0500 0.0500 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+    </model>
+    <model name="white_buoy_01">
+      <static>true</static>
+      <pose>-4.8750 5.7000 0.1500 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><cone><radius>0.100</radius><length>0.300</length></cone></geometry></collision>
+        <visual name="visual"><geometry><cone><radius>0.100</radius><length>0.300</length></cone></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+    </model>
+    <model name="white_buoy_02">
+      <static>true</static>
+      <pose>6.2750 6.0167 0.1500 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><cone><radius>0.100</radius><length>0.300</length></cone></geometry></collision>
+        <visual name="visual"><geometry><cone><radius>0.100</radius><length>0.300</length></cone></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+    </model>
+    <model name="white_buoy_03">
+      <static>true</static>
+      <pose>8.9250 4.3333 0.1500 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><cone><radius>0.100</radius><length>0.300</length></cone></geometry></collision>
+        <visual name="visual"><geometry><cone><radius>0.100</radius><length>0.300</length></cone></geometry><material><ambient>1.0000 1.0000 1.0000 1</ambient><diffuse>1.0000 1.0000 1.0000 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+    </model>
+  </world>
+</sdf>
+
